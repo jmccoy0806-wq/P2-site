@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nature Booked | Raptors</title>
+  <style>
+    :root {
+      --green: #34792c;
+      --paper: #e5e1e0;
+      --light: #edf0e8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f4f4f4;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--green);
+    }
+
+    .site {
+      max-width: 480px;
+      min-height: 100svh;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      container-type: inline-size;
+      background: var(--paper);
+    }
+
+    .header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 19cqw;
+      padding: 5cqw 4cqw 1cqw 10.5cqw;
+      background: var(--green);
+      color: var(--light);
+    }
+
+    h1 { margin: 0; font-size: 8.3cqw; }
+
+    .menu-toggle {
+      position: absolute;
+      top: 1cqw;
+      right: 2cqw;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 4px;
+      width: max(44px, 13cqw);
+      height: max(44px, 13cqw);
+      background: transparent;
+      color: inherit;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 10cqw;
+      height: 4px;
+      background: currentColor;
+    }
+
+    .menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      z-index: 2;
+      min-width: 55%;
+      background: var(--green);
+      box-shadow: 0 5px 10px #0003;
+    }
+
+    .menu a {
+      display: block;
+      padding: 12px 20px;
+      color: var(--light);
+      font-weight: bold;
+    }
+
+    .menu a:hover, .menu a:focus-visible { background: #24551e; }
+    .menu [aria-current="page"] { text-decoration-thickness: 2px; }
+
+
+
+    .header { justify-content: center; padding-inline: 0; }
+    .back { position: absolute; left: 4cqw; top: 3cqw; }
+
+    main {
+      padding: 3cqw 3cqw 16cqw;
+      font-size: clamp(13px, 3.35cqw, 16px);
+      line-height: 1.45;
+    }
+
+    h2, .subtitle, .visit { text-align: center; }
+    h2 { font-size: 8cqw; margin: 0; }
+    h2 { margin-bottom: 10cqw; }
+    h3 { margin: 0 0 2cqw; font-size: 4.6cqw; }
+    h4 { margin: 0; font-size: 1.03em; }
+    p { margin: 0 0 .85em; }
+    h4 + p { margin-bottom: 1.2em; }
+    dd { margin: 0 0 .75em; }
+    dt { font-weight: bold; }
+    main a { color: inherit; }
+
+    .profile {
+      position: relative;
+      display: grid;
+      grid-template-columns: 37% minmax(0, 1fr);
+      gap: 3cqw;
+      align-items: start;
+      margin-bottom: 17cqw;
+    }
+
+    .profile-reversed { grid-template-columns: minmax(0, 1fr) 37%; }
+    .profile-reversed .portrait {
+      grid-column: 2;
+      grid-row: 1;
+      text-align: right;
+    }
+    .profile-reversed .details { grid-column: 1; grid-row: 1; }
+
+    .art {
+      background: url("data:image/webp;base64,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") no-repeat;
+      background-size: 108.70cqw 681.52cqw;
+    }
+
+    .ivy { position: absolute; pointer-events: none; z-index: 0; }
+    .portrait, .details { position: relative; z-index: 1; }
+    .visit { width: 80%; margin: 0 auto; }
+
+    .valkyrie { width: 35.87cqw; height: 35.87cqw; background-position: -59.78cqw -85.87cqw; margin-left: auto;}
+    .otis { width: 35.87cqw; height: 34.78cqw; background-position: -1.09cqw -325.00cqw; }
+    .ivy-upper { width: 10.87cqw; height: 25.00cqw; background-position: 0.00cqw -131.52cqw; top: 58cqw; left: -3cqw;}
+    .ivy-side { width: 16.30cqw; height: 31.52cqw; background-position: -82.61cqw -226.09cqw; bottom: 23cqw; right: -3cqw;}
+    .ivy-lower { width: 19.57cqw; height: 31.52cqw; background-position: 0.00cqw -417.39cqw; bottom: 30cqw; left: -3cqw;}
+
+    footer {
+      min-height: 19cqw;
+      padding: 3cqw 4cqw;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      background: var(--green);
+    }
+
+    .next {
+      display: grid;
+      place-items: center;
+      width: max(44px, 13.5cqw);
+      height: max(44px, 12cqw);
+      background: var(--light);
+      color: var(--green);
+      font: 900 max(40px, 15cqw)/.75 Arial, sans-serif;
+      text-decoration: none;
+    }
+
+    :focus-visible { outline: 3px solid #1c3918; outline-offset: 3px; }
+    .header :focus-visible, footer :focus-visible { outline-color: white; }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header class="header">
+      <a class="next back" href="turtles.html" aria-label="Previous page: Turtles">&lt;</a>
+      <h1>Raptors</h1>
+      <button class="menu-toggle" type="button" aria-label="Open menu"
+              aria-expanded="false" aria-controls="site-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="site-menu" aria-label="Main navigation" hidden>
+        <a href="index.html">Home</a>
+        <a href="persona.html">Persona</a>
+        <a href="turtles.html">Turtles</a>
+        <a href="raptors.html" aria-current="page">Raptors</a>
+        <a href="hiking-trails.html">Hiking Trails</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Meet The Raptors!</h2>
+
+      <article class="profile profile-reversed" aria-labelledby="valkyrie">
+        <div class="portrait">
+          <h3 id="valkyrie">Valkyrie</h3>
+          <div class="art valkyrie" role="img" aria-label="Valkyrie the bald eagle"></div>
+        </div>
+        <div class="details">
+          <h4>Bald Eagle</h4>
+          <p><em>Haliaeetus leucocephalus</em></p>
+          <p>Valkyrie, also known as Milwaukee’s Eagle, is an educational ambassador at Schlitz Audubon Nature Center. She helps visitors learn about bald eagles and the habitats they depend on.</p>
+          <dl>
+            <dt>Wingspan</dt><dd>6–8 feet.</dd>
+            <dt>Habitat</dt><dd>Often found near lakes, rivers, and other large bodies of water.</dd>
+            <dt>Diet</dt><dd>Mostly fish, along with other prey and carrion.</dd>
+          </dl>
+          <p><strong>About the species.</strong> The white head and tail are features of adult bald eagles. Younger birds take several years to develop that familiar plumage.</p>
+          <a href="https://www.schlitzaudubon.org/raptor/valkyrie/">More about Valkyrie</a>
+        </div>
+        <span class="art ivy ivy-upper" aria-hidden="true"></span>
+        <span class="art ivy ivy-side" aria-hidden="true"></span>
+      </article>
+
+      <article class="profile" aria-labelledby="otis">
+        <div class="portrait">
+          <h3 id="otis">Otis</h3>
+          <div class="art otis" role="img" aria-label="Otis the peregrine falcon"></div>
+        </div>
+        <div class="details">
+          <h4>Peregrine Falcon</h4>
+          <p><em>Falco peregrinus</em></p>
+          <p>Otis joined Schlitz Audubon in 2021. As an ambassador, he helps visitors learn about peregrine falcons and the work that supports their recovery in Wisconsin.</p>
+          <dl>
+            <dt>Habitat</dt><dd>Peregrines nest on cliffs and can also use tall city buildings.</dd>
+            <dt>Diet</dt><dd>Primarily other birds, which they often catch in flight.</dd>
+          </dl>
+          <p><strong>About the species.</strong> Peregrines use fast, steep dives to hunt. In Milwaukee, tall buildings provide nesting spots similar to the cliff ledges peregrines use in the wild.</p>
+          <a href="https://www.schlitzaudubon.org/raptor/otis/">More about Otis</a>
+        </div>
+        <span class="art ivy ivy-lower" aria-hidden="true"></span>
+      </article>
+
+      <div class="visit">
+        <p><a href="https://www.schlitzaudubon.org/meet-our-raptors/">Meet the rest of the Schlitz Audubon raptors</a></p>
+        <p><a href="https://www.schlitzaudubon.org/support-our-raptors/">Support the raptor program</a></p>
+      </div>
+    </main>
+
+    <footer>
+      <a class="next" href="hiking-trails.html" aria-label="Next page: Hiking Trails">&gt;</a>
+    </footer>
+  </div>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#site-menu");
+
+    function setMenuOpen(isOpen) {
+      menu.hidden = !isOpen;
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    }
+
+    menuButton.addEventListener("click", () => setMenuOpen(menu.hidden));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) {
+        setMenuOpen(false);
+        menuButton.focus();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!menu.hidden && !menu.contains(event.target) && !menuButton.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nature Booked | Turtles</title>
+  <style>
+    :root {
+      --green: #34792c;
+      --paper: #e5e1e0;
+      --light: #edf0e8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f4f4f4;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--green);
+    }
+
+    .site {
+      max-width: 480px;
+      min-height: 100svh;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      container-type: inline-size;
+      background: var(--paper);
+    }
+
+    .header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 19cqw;
+      padding: 5cqw 4cqw 1cqw 10.5cqw;
+      background: var(--green);
+      color: var(--light);
+    }
+
+    h1 { margin: 0; font-size: 8.3cqw; }
+
+    .menu-toggle {
+      position: absolute;
+      top: 1cqw;
+      right: 2cqw;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 4px;
+      width: max(44px, 13cqw);
+      height: max(44px, 13cqw);
+      background: transparent;
+      color: inherit;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 10cqw;
+      height: 4px;
+      background: currentColor;
+    }
+
+    .menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      z-index: 2;
+      min-width: 55%;
+      background: var(--green);
+      box-shadow: 0 5px 10px #0003;
+    }
+
+    .menu a {
+      display: block;
+      padding: 12px 20px;
+      color: var(--light);
+      font-weight: bold;
+    }
+
+    .menu a:hover, .menu a:focus-visible { background: #24551e; }
+    .menu [aria-current="page"] { text-decoration-thickness: 2px; }
+
+
+
+    .header { justify-content: center; padding-inline: 0; }
+    .back { position: absolute; left: 4cqw; top: 3cqw; }
+
+    main {
+      padding: 3cqw 3cqw 16cqw;
+      font-size: clamp(13px, 3.35cqw, 16px);
+      line-height: 1.45;
+    }
+
+    h2, .subtitle, .visit { text-align: center; }
+    h2 { font-size: 8cqw; margin: 0; }
+    .subtitle { margin: 2cqw 0 7cqw; }
+    h3 { margin: 0 0 2cqw; font-size: 4.6cqw; }
+    h4 { margin: 0; font-size: 1.03em; }
+    p { margin: 0 0 .85em; }
+    h4 + p { margin-bottom: 1.2em; }
+    dd { margin: 0 0 .75em; }
+    dt { font-weight: bold; }
+    main a { color: inherit; }
+
+    .profile {
+      position: relative;
+      display: grid;
+      grid-template-columns: 37% minmax(0, 1fr);
+      gap: 3cqw;
+      align-items: start;
+      margin-bottom: 17cqw;
+    }
+
+    .profile-reversed { grid-template-columns: minmax(0, 1fr) 37%; }
+    .profile-reversed .portrait {
+      grid-column: 2;
+      grid-row: 1;
+      text-align: right;
+    }
+    .profile-reversed .details { grid-column: 1; grid-row: 1; }
+
+    .art {
+      background: url("data:image/webp;base64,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") no-repeat;
+      background-size: 111.83cqw 872.04cqw;
+    }
+
+    .ivy { position: absolute; pointer-events: none; z-index: 0; }
+    .portrait, .details { position: relative; z-index: 1; }
+    .ivy-emerson, .ivy-eddie { left: -3cqw; }
+    .ivy-harley { right: -3cqw; }
+    .visit { width: 80%; margin: 0 auto; }
+    .emerson { width: 36.56cqw; height: 31.18cqw; background-position: -8.60cqw -84.95cqw; }
+    .harley { width: 36.56cqw; height: 37.63cqw; background-position: -66.67cqw -312.90cqw; }
+    .eddie { width: 36.56cqw; height: 37.63cqw; background-position: -8.60cqw -563.44cqw; }
+    .ivy-emerson { width: 24.73cqw; height: 27.96cqw; background-position: -6.45cqw -139.78cqw; top: 64cqw; }
+    .ivy-harley { width: 25.81cqw; height: 31.18cqw; background-position: -80.65cqw -411.83cqw; top: 92cqw; }
+    .ivy-eddie { width: 24.73cqw; height: 38.71cqw; background-position: -6.45cqw -638.71cqw; top: 85cqw; }
+
+    footer {
+      min-height: 19cqw;
+      padding: 3cqw 4cqw;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      background: var(--green);
+    }
+
+    .next {
+      display: grid;
+      place-items: center;
+      width: max(44px, 13.5cqw);
+      height: max(44px, 12cqw);
+      background: var(--light);
+      color: var(--green);
+      font: 900 max(40px, 15cqw)/.75 Arial, sans-serif;
+      text-decoration: none;
+    }
+
+    :focus-visible { outline: 3px solid #1c3918; outline-offset: 3px; }
+    .header :focus-visible, footer :focus-visible { outline-color: white; }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header class="header">
+      <a class="next back" href="persona.html" aria-label="Previous page: Persona">&lt;</a>
+      <h1>Turtles</h1>
+      <button class="menu-toggle" type="button" aria-label="Open menu"
+              aria-expanded="false" aria-controls="site-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="site-menu" aria-label="Main navigation" hidden>
+        <a href="index.html">Home</a>
+        <a href="persona.html">Persona</a>
+        <a href="turtles.html" aria-current="page">Turtles</a>
+        <a href="raptors.html">Raptors</a>
+        <a href="hiking-trails.html">Hiking Trails</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Meet The Turtles!</h2>
+      <p class="subtitle">The animal ambassadors</p>
+
+      <article class="profile" aria-labelledby="emerson">
+        <div class="portrait">
+          <h3 id="emerson">Emerson</h3>
+          <div class="art emerson" role="img" aria-label="Emerson the snapping turtle"></div>
+        </div>
+        <div class="details">
+          <h4>Common Snapping Turtle</h4>
+          <p><em>Chelydra serpentina</em></p>
+          <p>Emerson was found in the bathtub of an empty apartment when he was young. He went to the Milwaukee Public Museum before joining Schlitz Audubon in 2000.</p>
+          <dl>
+            <dt>Estimated hatch year</dt><dd>1997</dd>
+            <dt>Weight</dt><dd>14 pounds</dd>
+            <dt>Shell length</dt><dd>14 inches</dd>
+            <dt>Habitat</dt><dd>Ponds, lakes, and rivers throughout Wisconsin.</dd>
+            <dt>Diet</dt><dd>Aquatic animals and plants.</dd>
+            <dt>Lifespan</dt><dd>30–45 years in the wild and 50–75 years in captivity.</dd>
+          </dl>
+          <p><strong>About the species.</strong> The common snapping turtle is Wisconsin’s largest turtle. It can warm itself by floating near the water’s surface and spends the winter dormant at the bottom of a lake or pond.</p>
+          <a href="https://www.schlitzaudubon.org/animal-ambassador/emerson/">More about Emerson</a>
+        </div>
+        <span class="art ivy ivy-emerson" aria-hidden="true"></span>
+      </article>
+
+      <article class="profile profile-reversed" aria-labelledby="harley">
+        <div class="portrait">
+          <h3 id="harley">Harley</h3>
+          <div class="art harley" role="img" aria-label="Harley the spiny softshell turtle"></div>
+        </div>
+        <div class="details">
+          <h4>Spiny Softshell Turtle</h4>
+          <p><em>Apalone spinifera</em></p>
+          <p>A local naturalist donated Harley to Schlitz Audubon in 2000. Harley moved into the Great Hall exhibit in 2013.</p>
+          <dl>
+            <dt>Estimated hatch year</dt><dd>1999</dd>
+            <dt>Shell length</dt><dd>About 9 inches for males and 18 inches for females.</dd>
+            <dt>Habitat</dt><dd>Rivers and streams with sandy or muddy bottoms across most of Wisconsin.</dd>
+            <dt>Diet</dt><dd>Aquatic animals and plants.</dd>
+            <dt>Lifespan</dt><dd>About 20 years in the wild and 40–50 years in captivity.</dd>
+          </dl>
+          <p><strong>About the species.</strong> Its flat, flexible shell gives the spiny softshell the nickname “pancake turtle.” It can hide in the riverbed and use its long nose to reach the surface for air.</p>
+          <a href="https://www.schlitzaudubon.org/animal-ambassador/harley/">More about Harley</a>
+        </div>
+        <span class="art ivy ivy-harley" aria-hidden="true"></span>
+      </article>
+
+      <article class="profile" aria-labelledby="eddie">
+        <div class="portrait">
+          <h3 id="eddie">Eddie</h3>
+          <div class="art eddie" role="img" aria-label="Eddie the ornate box turtle"></div>
+        </div>
+        <div class="details">
+          <h4>Ornate Box Turtle</h4>
+          <p><em>Terrapene ornata</em></p>
+          <p>Eddie was kept illegally as a pet before the Wisconsin DNR took him in. He joined Schlitz Audubon in 2020 as its first ornate box turtle ambassador.</p>
+          <dl>
+            <dt>Hatch year</dt><dd>Unknown.</dd>
+            <dt>Weight</dt><dd>0.6 pounds.</dd>
+            <dt>Shell length</dt><dd>5 inches.</dd>
+            <dt>Habitat</dt><dd>Dry prairies, savannas, and open woodlands in parts of Wisconsin.</dd>
+            <dt>Diet</dt><dd>Insects, worms, plants, and berries.</dd>
+            <dt>Lifespan</dt><dd>About 30 years in the wild and 30–60 years in captivity.</dd>
+          </dl>
+          <p><strong>About the species.</strong> A hinge on the bottom of its shell lets a box turtle close up completely. The ornate box turtle is endangered in Wisconsin, where habitat loss is its biggest threat.</p>
+          <a href="https://www.schlitzaudubon.org/animal-ambassador/eddie/">More about Eddie</a>
+        </div>
+        <span class="art ivy ivy-eddie" aria-hidden="true"></span>
+      </article>
+
+      <div class="visit">
+        <p>See the turtles in the Great Hall at Schlitz Audubon Nature Center.</p>
+        <p><a href="https://www.schlitzaudubon.org/visit/animal-ambassadors/">Learn more about the Animal Ambassadors</a></p>
+        <p><a href="https://www.schlitzaudubon.org/support-our-turtles/">Support the turtles</a></p>
+      </div>
+    </main>
+
+    <footer>
+      <a class="next" href="raptors.html" aria-label="Next page: Raptors">&gt;</a>
+    </footer>
+  </div>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#site-menu");
+
+    function setMenuOpen(isOpen) {
+      menu.hidden = !isOpen;
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    }
+
+    menuButton.addEventListener("click", () => setMenuOpen(menu.hidden));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) {
+        setMenuOpen(false);
+        menuButton.focus();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!menu.hidden && !menu.contains(event.target) && !menuButton.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+  </script>
+</body>
+</html>
